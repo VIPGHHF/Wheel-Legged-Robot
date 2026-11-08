@@ -1,0 +1,28 @@
+﻿S1 wheel-controller self-test log
+Captured: 2026-10-26 21:53:04.388 +08:00
+Port: COM24 (CH340K, USB VID_1A86 PID_7522)
+Baud: 115200 8N1, no flow control
+Reset: S1 reset via RTS
+Duration: 25 seconds
+
+===== RAW SERIAL LOG =====
+MOT: Monitor enabled!
+MOT: Monitor enabled!
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CCW
+MOT: PP check: OK!
+MOT: Zero elec. angle: 3.14
+......
+MOT: Ready.
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CCW
+MOT: PP check: OK!
+MOT: Zero elec. angle: 3.14
+......
+MOT: Ready.
+Motor ready.
+Set the target velocity using serial terminal:

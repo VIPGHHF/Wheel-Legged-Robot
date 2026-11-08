@@ -1,0 +1,13 @@
+Wheel-Legged Robot
+
+The firmware course source under firmware/stackforce-course/ originates from
+the StackForce large wheel-legged robot open-source course materials and is
+distributed under the Apache License, Version 2.0. Copyright remains with the
+original authors and contributors.
+
+The serial diagnostic tool and the diagnostic notes added in this repository
+are distributed under the Apache License, Version 2.0.
+
+Third-party course source is kept in its original directory structure to make
+its origin and provenance clear.
+

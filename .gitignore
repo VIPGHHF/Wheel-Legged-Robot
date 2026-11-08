@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local serial captures and generated reports
+captures/
+*.summary.json
+
+# PlatformIO
+.pio/
+.vscode/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local build products and binary dumps
+build/
+*.elf
+*.map
+*.bin
+*.hex
+

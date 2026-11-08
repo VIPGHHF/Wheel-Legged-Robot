@@ -1,0 +1,9 @@
+* text=auto
+
+*.a binary
+*.bin binary
+*.elf binary
+*.jpeg binary
+*.jpg binary
+*.png binary
+

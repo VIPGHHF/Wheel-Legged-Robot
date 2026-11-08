@@ -1,0 +1,102 @@
+S1 轮毂 FOC 初始化异常时间线
+
+1. 2026-10-26 21:53
+状态：
+- 两路均为 sensor_direction==CCW
+- Zero elec. angle: 3.14
+- 两路 PP check: OK
+- 没有 Failed to notice movement / Init FOC failed
+
+当时的问题是实际运行中左轮约 300ms 周期性顿挫，
+但 S1 两路自检都能完成。
+
+2. 2026-10-27 13:13
+操作：
+- 左侧轮毂三相线由“蓝黄绿”改为“绿黄蓝”
+
+状态：
+- 第一路：CCW / 3.14 / PP check OK
+- 第二路：CW / 5.24 / PP check fail / estimated pp: 12.00
+- 首次出现 PP check fail
+- 仍未出现 Failed to notice movement / Init FOC failed
+
+3. 2026-10-27 13:32 至 14:25
+操作：
+- 两侧三相线均改为“绿黄蓝”
+- 多次整理、插紧接线
+- 左右轮接线整套交换
+
+状态：
+- 两路均为 CW / 5.24
+- 一路 PP check OK
+- 一路 PP check fail / estimated pp: 12.00
+- 多次复位结果一致
+- 仍未出现 Failed to notice movement / Init FOC failed
+
+4. 2026-10-31 10:06
+操作：
+- 再次调整左侧轮毂接线
+
+首次出现：
+MOT: Align sensor.
+MOT: Failed to notice movement
+MOT: Init FOC failed.
+
+从这一刻开始，M0 通道开始出现 FOC 初始化失败。
+
+5. 2026-10-31 10:15
+操作：
+- 为确认日志通道对应关系，拔掉 M0 霍尔接头
+
+结果：
+- 第一路/M1 正常
+- 第二路/M0 报 Failed to notice movement
+
+由此确认：
+第一路对应 M1
+第二路对应 M0
+
+6. 2026-10-31 10:34 至 15:33
+此后进行过：
+- 左右轮整套交换
+- 恢复官方接线
+- 重新插紧接线
+- M0/M1 接口互换
+- 再次按官方方式恢复
+
+结果：
+- 部分测试中两路同时 Failed to notice movement
+- 恢复官方接线后再次稳定为：
+  第一路/M1：CW / 5.24 / PP check OK / MOT Ready
+  第二路/M0：Failed to notice movement / Init FOC failed
+
+7. 2026-10-31 18:36 最新复测
+结果：
+MOT: Monitor enabled!
+MOT: Monitor enabled!
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CW
+MOT: PP check: OK!
+MOT: Zero elec. angle: 5.24
+......
+MOT: Ready.
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: Failed to notice movement
+MOT: Init FOC failed.
+Motor ready.
+Set the target velocity using serial terminal:
+
+结论：
+- 最初没有 FOC 初始化失败。
+- 最初两路均为 CCW / 3.14 / PP check OK，但存在运行时左轮顿挫。
+- 三相线改为绿黄蓝后，方向变为 CW / 5.24，并出现 PP check fail 12.00。
+- 2026-10-31 10:06 再次调整左轮接线后，首次出现 Failed to notice movement / Init FOC failed。
+- 此后该异常反复出现，并在恢复官方接线后稳定集中在 M0 通道。
+- 当前最新结果仍为 M1 正常、M0 FOC 初始化失败。
+
+最新原始日志：
+S1_selftest_2026-10-31_1836.txt

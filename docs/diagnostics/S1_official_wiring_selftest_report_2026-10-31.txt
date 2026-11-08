@@ -1,0 +1,152 @@
+轮足机器人 S1 轮毂控制器自检报告
+
+日期：2026-10-31
+主控：S1，黄色指示灯模式
+串口：COM24，USB-SERIAL CH340K
+串口参数：115200，8 数据位，1 停止位，无校验，无流控
+复位方式：S1 复位（RTS）
+测试状态：机器人上架，两轮离地
+接线状态：已恢复到官方接线；两侧轮毂三相线已按厂家指导使用“绿-黄-蓝”顺序
+
+================ 故障现象 ================
+
+1. S3 主控可以识别 PS2 遥控器。
+2. S3 按下三角键后，up_start 能正确变为 1。
+3. 右摇杆数据和 S3 计算出的轮毂目标值正常。
+4. 但两个轮毂均没有转动，也没有速度反馈。
+5. 切换 S1 模式进行自检时，两路结果不一致。
+
+================ 自检结果 ================
+
+第一路（此前通过拔掉 M0 已确认对应 M1）：
+
+sensor_direction == CW
+PP check: OK!
+Zero elec. angle: 5.24
+MOT: Ready.
+
+第二路（此前通过拔掉 M0 已确认对应 M0）：
+
+MOT: Align sensor.
+MOT: Failed to notice movement
+MOT: Init FOC failed.
+
+注意：第二路 FOC 初始化失败后，程序仍然打印了：
+
+Motor ready.
+
+但该路并未完成有效的 FOC 初始化。
+
+================ 重复性 ================
+
+在官方接线状态下连续复位 S1 两次，结果完全一致：
+
+第一次：第 1 路 PP check OK、Ready；第 2 路 Failed to notice movement、Init FOC failed。
+第二次：第 1 路 PP check OK、Ready；第 2 路 Failed to notice movement、Init FOC failed。
+
+因此该异常可以稳定复现，不是偶发接触。
+
+================ 历史交叉测试 ================
+
+1. 同一只已确认正常的轮毂电机：
+   - 接 M1 时运行平滑；
+   - 接 M0 时正反方向均出现约 300 ms 周期性顿挫。
+
+2. 左右轮相线和霍尔线整套交换后，异常仍会出现。
+
+3. 拔掉 M0 霍尔接头后，日志中的第二路自检失败，由此确认：
+   第一路 = M1
+   第二路 = M0
+
+4. 断电状态下已检查：
+   - M0 霍尔和相线端点均导通；
+   - 未发现持续短路；
+   - 插头已重新插紧。
+
+================ 当前判断 ================
+
+目前软件控制指令链路基本正常：
+
+S3 能识别 PS2 三角键和右摇杆，也能产生非零轮毂目标。
+
+但 S1 的 M0 通道无法完成 FOC sensor alignment，持续报：
+
+Failed to notice movement
+Init FOC failed
+
+因此怀疑 M0 对应的霍尔接口、驱动板功率输出、相线或电机通道存在硬件故障。
+
+================ 请厂家确认 ================
+
+1. 为什么 M1 正常，而 M0 每次都在 Align sensor 阶段报 Failed to notice movement？
+2. Init FOC failed 后仍打印 Motor ready，是否会导致整个轮毂控制不输出？
+3. 当前故障最可能是 M0 霍尔接口、B 驱动板、轮毂电机还是内部串口通信问题？
+4. 建议更换或维修 M0 霍尔线束、驱动板还是整块主控板？
+5. 在 M0 通过 FOC 自检前，是否必须停止所有带载运行？
+
+================ 第一次复位的原始日志 ================
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:1420
+ho 0 tail 12 room 4
+load:0x40078000,len:13540
+load:0x40080400,len:3604
+entry 0x400805f0
+MOT: Monitor enabled!
+MOT: Monitor enabled!
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CW
+MOT: PP check: OK!
+MOT: Zero elec. angle: 5.24
+......
+MOT: Ready.
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: Failed to notice movement
+MOT: Init FOC failed.
+Motor ready.
+Set the target velocity using serial terminal:
+
+================ 第二次复位的原始日志 ================
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:1420
+ho 0 tail 12 room 4
+load:0x40078000,len:13540
+load:0x40080400,len:3604
+entry 0x400805f0
+MOT: Monitor enabled!
+MOT: Monitor enabled!
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CW
+MOT: PP check: OK!
+MOT: Zero elec. angle: 5.24
+......
+MOT: Ready.
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: Failed to notice movement
+MOT: Init FOC failed.
+Motor ready.
+Set the target velocity using serial terminal:
+
+================ 原始日志文件 ================
+
+S1_official_wiring_selftest_1_2026-10-31.txt
+S1_official_wiring_selftest_2_2026-10-31.txt

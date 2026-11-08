@@ -1,0 +1,20 @@
+MOT: Monitor enabled!
+MOT: Monitor enabled!
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CCW
+MOT: PP check: OK!
+MOT: Zero elec. angle: 3.14
+......
+MOT: Ready.
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CCW
+MOT: PP check: OK!
+MOT: Zero elec. angle: 3.14
+......
+MOT: Ready.
+Motor ready.
+Set the target velocity using serial terminal:

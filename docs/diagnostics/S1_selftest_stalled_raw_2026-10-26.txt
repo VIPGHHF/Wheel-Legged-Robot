@@ -1,0 +1,5 @@
+MOT: Monitor enabled!
+MOT: Monitor enabled!
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.

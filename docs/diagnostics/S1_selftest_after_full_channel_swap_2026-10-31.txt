@@ -1,0 +1,28 @@
+﻿ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:1420
+ho 0 tail 12 room 4
+load:0x40078000,len:13540
+load:0x40080400,len:3604
+entry 0x400805f0
+MOT: Monitor enabled!
+MOT: Monitor enabled!
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: Failed to notice movement
+MOT: Init FOC failed.
+MOT: Init
+AeroFusion: Enable driver.
+MOT: Align sensor.
+MOT: sensor_direction==CW
+MOT: PP check: fail - estimated pp: 12.00
+MOT: Zero elec. angle: 5.24
+......
+MOT: Ready.
+Motor ready.
+Set the target velocity using serial terminal:
