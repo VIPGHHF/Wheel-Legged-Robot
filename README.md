@@ -61,6 +61,10 @@ FMT = "<2sH16fIBBBfI4B4B4BI4f4f4IIBBhh"
 
 共 157 字节、52 个业务字段。
 
+配套的遥测、波形、健康评分和 LQR 调试工具：
+
+<https://github.com/VIPGHHF/RobotDebugStation>
+
 ## 编译与烧录
 
 安装 [PlatformIO](https://platformio.org/) 后，进入任一课程目录：
