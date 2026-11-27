@@ -13,9 +13,11 @@ StackForce 大轮足机器人（S1）的 ESP32-S3 固件源码、串口自检工
 ```text
 .
 ├── firmware/
+│   ├── sf-bipedal-wheel/        # 当前轮腿机器人固件（T33 候选）
 │   └── stackforce-course/       # StackForce 官方课程源码（保持原课程目录）
 ├── tools/
-│   └── serial_diagnostics/      # 串口日志采集与 FOC 自检结果分析工具
+│   ├── serial_diagnostics/      # 串口日志采集与 FOC 自检结果分析工具
+│   └── wheel_telemetry/         # UDP 遥测、LQR 复核和频谱分析工具
 ├── docs/
 │   ├── diagnostics/             # S1 实测日志、判断依据与检查清单
 │   └── hardware/                # 主控板、驱动板和霍尔接口资料
@@ -35,6 +37,29 @@ StackForce 大轮足机器人（S1）的 ESP32-S3 固件源码、串口自检工
 - `第十一课_VMC实现`
 
 目标 MCU 为 ESP32-S3，框架为 Arduino，串口监视波特率为 `115200`。部分工程依赖随源码提供的 `lib/SF_Motor/libSF_Motor.a`。
+
+## 当前轮腿固件
+
+`firmware/sf-bipedal-wheel/` 是当前实机开发主线，包含：
+
+- SI 单位轮速与位置状态；
+- PID 起立后切换四状态 LQR/LQI；
+- 接管门限迟滞与在线增益调整；
+- CAN 关节反馈、温度和错误位；
+- 152 / 155 / 157 字节遥测快照；
+- T33 参考通道自适应积分候选。
+
+当前板载硬件验证版本为 T32。T33 已完成编译和协议测试，但尚未完成实机
+双地面验收，详情见
+[firmware/sf-bipedal-wheel/README.md](firmware/sf-bipedal-wheel/README.md)。
+
+UDP 工具位于 `tools/wheel_telemetry/`。T33 帧格式为：
+
+```python
+FMT = "<2sH16fIBBBfI4B4B4BI4f4f4IIBBhh"
+```
+
+共 157 字节、52 个业务字段。
 
 ## 编译与烧录
 
